@@ -1,0 +1,8 @@
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/opentwinpcb_core.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/otpcb_cli.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/edit_cache.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/rebuild_cache.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/list_install_components.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/install.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/install/local.dir
+C:/Users/Batista/OpenTwinPCB/build/CMakeFiles/install/strip.dir

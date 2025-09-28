@@ -1,0 +1,2 @@
+C:\msys64\mingw64\bin\ar.exe qc libopentwinpcb_core.a CMakeFiles/opentwinpcb_core.dir/src/core/segment.cpp.obj CMakeFiles/opentwinpcb_core.dir/src/core/vectorize.cpp.obj CMakeFiles/opentwinpcb_core.dir/src/core/vias.cpp.obj CMakeFiles/opentwinpcb_core.dir/src/core/connect.cpp.obj CMakeFiles/opentwinpcb_core.dir/src/core/twin.cpp.obj
+C:\msys64\mingw64\bin\ranlib.exe libopentwinpcb_core.a

@@ -1,0 +1,40 @@
+#pragma once
+
+#include <QImage>
+#include <QString>
+#include <QVariant>
+#include <QVector>
+#include <optional>
+
+/*
+ * Bridge mínimo para usar operações do GEGL (bibliotecas do GIMP) a partir de QImage.
+ * Não reimplementa nada — só encadeia nós "gegl:*" e retorna um QImage processado.
+ *
+ * Requisitos de link: gegl-0.4, babl-0.1, glib-2.0, gobject-2.0, gio-2.0, gthread-2.0
+ * (No MSYS2: pacotes mingw-w64-x86_64-gegl / babl / glib2)
+ */
+
+namespace qgegl {
+
+// inicializa/encerra de forma idempotente
+void init();
+void shutdown();
+
+// Converte QImage -> GeglBuffer e volta
+QImage applyGraph(const QImage& src,
+                  const std::function<void(void* /*GeglNode* root*/,
+                                           void* /*GeglNode* srcNode*/,
+                                           void* /*GeglNode* sinkNode*/)>& build);
+
+// Helpers prontos (exemplos) que mapeiam diretamente para operações do GEGL
+QImage gaussianBlur(const QImage& src, double sigmaX, double sigmaY);
+QImage unsharpMask(const QImage& src, double stdDev, double scale, double threshold);
+
+// Utilitário para encadear qualquer operação por nome + pares chave/valor simples (double/bool)
+QImage applyOp(const QImage& src,
+               const QString& opName,
+               const QVector<std::pair<QString, QVariant>>& params,
+               const QString& op2Name = QString(),
+               const QVector<std::pair<QString, QVariant>>& params2 = {});
+
+} // namespace qgegl

@@ -1,0 +1,26 @@
+#pragma once
+#include <QImage>
+#include <opencv2/core.hpp>
+#include <opencv2/imgproc.hpp>
+
+inline cv::Mat qimageToMat(const QImage& input, bool cloneData = true) {
+    QImage img = input;
+    switch (img.format()) {
+        case QImage::Format_RGB32:
+        case QImage::Format_ARGB32:
+        case QImage::Format_ARGB32_Premultiplied:
+            break;
+        case QImage::Format_RGB888:
+            img = img.convertToFormat(QImage::Format_RGB32);
+            break;
+        default:
+            img = img.convertToFormat(QImage::Format_ARGB32);
+            break;
+    }
+    cv::Mat bgra(img.height(), img.width(), CV_8UC4,
+                 const_cast<uchar*>(img.bits()), img.bytesPerLine());
+    if (cloneData) bgra = bgra.clone();
+    cv::Mat bgr;
+    cv::cvtColor(bgra, bgr, cv::COLOR_BGRA2BGR);
+    return bgr;
+}

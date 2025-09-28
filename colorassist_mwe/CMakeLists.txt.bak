@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+project(opentwinpcb_app LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(OpenCV REQUIRED core imgproc)
+
+add_executable(opentwinpcb_app
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    imagelabel.cpp
+    imagelabel.h
+    qimage_to_mat.h
+)
+
+target_include_directories(opentwinpcb_app PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(opentwinpcb_app PRIVATE
+    Qt6::Core Qt6::Gui Qt6::Widgets
+    ${OpenCV_LIBS}
+)
